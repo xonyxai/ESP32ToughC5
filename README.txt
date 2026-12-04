@@ -1,7 +1,5 @@
-M5 TOUGHC5 - SQUARELINE HELLO WORLD
+M5 TOUGHC5 - SQUARELINE HARDWARE TEST PROGRAM
 
-Tap the HELLO button. lblMessage will display HELLO WORLD!
-The label starts empty. A click is completed when you release the button.
 
 ARDUINO SETUP
 Board package: M5Stack 3.3.10 (already installed).
