@@ -1,4 +1,5 @@
 M5 TOUGHC5 - SQUARELINE HARDWARE TEST PROGRAM
+This code is used to test the Andon Stacklight hardware.
 
 
 ARDUINO SETUP
