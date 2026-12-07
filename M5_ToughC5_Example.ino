@@ -26,8 +26,11 @@ static lv_indev_drv_t touchDriver;
 
 int GREEN_PIN = 23;
 int YELLOW_PIN = 24;
-int RED_PIN = 4;
+int RED_PIN = 6;
 
+// OPTO 22 Reverse Logic
+#define OFF HIGH
+#define ON  LOW
 
 bool GreenLightStatus;
 bool YellowLightStatus;
@@ -69,7 +72,7 @@ static void readTouch(lv_indev_drv_t *driver, lv_indev_data_t *data) {
 static void handleGreenSwitchClick(lv_event_t *e)
 {
     GreenLightStatus = lv_obj_has_state(ui_swGreen, LV_STATE_CHECKED);
-    digitalWrite(GREEN_PIN, GreenLightStatus ? HIGH: LOW);
+    digitalWrite(GREEN_PIN, GreenLightStatus ? ON: OFF);
     Serial.print("Green Switch Status is ");
     Serial.println(GreenLightStatus ? "ON" : "OFF");
 }
@@ -77,7 +80,7 @@ static void handleGreenSwitchClick(lv_event_t *e)
 static void handleYellowSwitchClick(lv_event_t *e)
 {
     YellowLightStatus = lv_obj_has_state(ui_swYellow, LV_STATE_CHECKED);
-    digitalWrite(YELLOW_PIN, YellowLightStatus ? HIGH: LOW);
+    digitalWrite(YELLOW_PIN, YellowLightStatus ? ON: OFF);
     Serial.print("Yellow Switch Status is ");
     Serial.println(YellowLightStatus ? "ON" : "OFF");
 }
@@ -85,7 +88,7 @@ static void handleYellowSwitchClick(lv_event_t *e)
 static void handleRedSwitchClick(lv_event_t *e)
 {
     RedLightStatus = lv_obj_has_state(ui_swRed, LV_STATE_CHECKED);
-    digitalWrite(RED_PIN, RedLightStatus ? HIGH: LOW);
+    digitalWrite(RED_PIN, RedLightStatus ? ON: OFF);
     Serial.print("Red Switch Status is ");
     Serial.println(RedLightStatus ? "ON" : "OFF");
 }
@@ -121,9 +124,9 @@ void setup() {
   pinMode(YELLOW_PIN, OUTPUT);
   pinMode(RED_PIN, OUTPUT);
 
-  digitalWrite(GREEN_PIN, LOW);
-  digitalWrite(YELLOW_PIN, LOW);
-  digitalWrite(RED_PIN, LOW);
+  digitalWrite(GREEN_PIN, OFF);
+  digitalWrite(YELLOW_PIN, OFF);
+  digitalWrite(RED_PIN, OFF);
 
 
   lv_init();
